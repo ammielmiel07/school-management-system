@@ -21,7 +21,7 @@ const navGroups = [
       { href: "/admin/advisers", label: "Homeroom Advisers" },
       { href: "/admin/subjects", label: "Manage Subjects" },
       { href: "/admin/sections", label: "Manage Sections" },
-      { href: "/admin/enrollments", label: "Enroll Students (Sectioning)" },
+      { href: "/admin/enrollments", label: "Student Sectioning" },
     ],
   },
   {

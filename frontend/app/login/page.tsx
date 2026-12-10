@@ -5,9 +5,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link"; 
 
-const raleway = { className: "font-sans font-black" };
-const inter = { className: "font-sans" };
-
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -60,25 +57,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div 
-      className="min-h-screen p-4 flex items-center justify-center bg-gray-100 bg-cover bg-center bg-no-repeat relative"
+    <main
+      className="relative min-h-screen bg-cover bg-center bg-no-repeat px-4 py-8 sm:px-8 lg:flex lg:items-center lg:py-12"
       style={{ backgroundImage: "url('/school-bg.png')" }}
     >
-      {/* Dark overlay to make the login form stand out */}
-      <div className="absolute inset-0 bg-black/40"></div>
-
-      {/* Login Box - Added z-10 relative to sit above the overlay */}
-      <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md w-full max-w-sm relative z-10">
-        
-        {/* Updated Title with Raleway and Maroon color */}
-        <h2 className={`text-3xl text-center font-weight-bold mb-3 text-[#333333] ${raleway.className}`}>
-          WELCOME TO POMS
-        </h2>
-        
-        {/* Updated Sub-title with Inter */}
-        <h3 className={`text-center mb-4 text-gray-500 text-xs leading-relaxed ${inter.className}`}>
-          PRUDENCIA D. FULE MEMORIAL NATIONAL HIGH SCHOOL ONLINE MANAGEMENT SYSTEM
-        </h3>
+      <div className="absolute inset-0 bg-[#180b0b]/65" aria-hidden="true" />
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <section aria-labelledby="login-title" className="relative z-10 order-1 w-full rounded-2xl bg-white p-6 shadow-xl shadow-black/20 sm:p-9 lg:order-2">
+          <div className="mb-7 text-center">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000]">Prudencia D. Fule Memorial National High School</p>
+            <h1 id="login-title" className="font-heading text-3xl font-bold text-[#292321]">Welcome to POMS</h1>
+            <p className="mt-2 text-sm text-gray-600">Sign in to access your school portal.</p>
+          </div>
         
         {notice && <p role="status" className="text-sm bg-amber-50 text-amber-800 p-3 rounded mb-4">{notice}</p>}
         {error && (
@@ -89,7 +79,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label htmlFor="username" className="block text-gray-700 text-sm font-bold mb-2">Username</label>
+            <label htmlFor="username" className="block text-gray-700 font-bold mb-2">Username</label>
             <input 
               type="text" 
               id="username"
@@ -104,7 +94,7 @@ export default function LoginPage() {
           </div>
           
           <div>
-            <label htmlFor="password" className="block text-gray-700 text-sm font-bold mb-2">Password</label>
+            <label htmlFor="password" className="block text-gray-700 font-bold mb-2">Password</label>
             <input 
               type="password" 
               id="password"
@@ -128,12 +118,23 @@ export default function LoginPage() {
 
           {/* Updated Forgot Password Link to Maroon */}
           <div className="flex justify-center mt-1 mb-2">
-            <Link href="/forgot-password" className="text-sm text-[#800000] hover:text-[#600000] hover:underline transition">
+            <Link href="/forgot-password" className=" text-[#800000] hover:text-[#600000] hover:underline transition">
               Forgot Password?
             </Link>
           </div>
         </form>
+        </section>
+
+        <section aria-labelledby="about-title" className="relative z-10 order-2 px-1 py-2 text-white lg:order-1 lg:px-4">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.22em] text-red-200">Connecting our school community</p>
+          <h2 id="about-title" className="font-heading max-w-xl text-4xl font-bold leading-tight text-white sm:text-5xl">
+            Everything your school community needs, in one place.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/85">
+            Welcome to POMS, the PDFMNHS Online Management System. Access essential school services, stay updated with important information, and manage school-related activities through one convenient platform.
+          </p>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
