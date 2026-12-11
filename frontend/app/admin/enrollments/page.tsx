@@ -124,7 +124,7 @@ export default function AdminEnrollments() {
       {/* Control Bar */}
       <div className="bg-white p-6 rounded-lg shadow border-t-4 border-[#3e0f0f] mb-8 flex items-center justify-between">
         <div className="w-1/2">
-          <label className="block text-sm font-bold text-gray-700 mb-2">Select a Section to Manage:</label>
+          <label className="block text-sm font-bold text-gray-700 mb-2">Select a section to manage:</label>
           <select 
             onChange={handleSectionSelect} 
             className="w-full border border-gray-300 p-3 rounded font-semibold text-gray-800 focus:outline-none focus:border-red-900 bg-gray-50"

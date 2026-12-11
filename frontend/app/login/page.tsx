@@ -65,9 +65,8 @@ export default function LoginPage() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <section aria-labelledby="login-title" className="relative z-10 order-1 w-full rounded-2xl bg-white p-6 shadow-xl shadow-black/20 sm:p-9 lg:order-2">
           <div className="mb-7 text-center">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000]">Prudencia D. Fule Memorial National High School</p>
             <h1 id="login-title" className="font-heading text-3xl font-bold text-[#292321]">Welcome to POMS</h1>
-            <p className="mt-2 text-sm text-gray-600">Sign in to access your school portal.</p>
+            <p className="mt-2 text-sm text-gray-600">Sign in to access the online management system.</p>
           </div>
         
         {notice && <p role="status" className="text-sm bg-amber-50 text-amber-800 p-3 rounded mb-4">{notice}</p>}
@@ -126,12 +125,12 @@ export default function LoginPage() {
         </section>
 
         <section aria-labelledby="about-title" className="relative z-10 order-2 px-1 py-2 text-white lg:order-1 lg:px-4">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.22em] text-red-200">Connecting our school community</p>
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.22em] text-red-200">Connecting the Prudencian community</p>
           <h2 id="about-title" className="font-heading max-w-xl text-4xl font-bold leading-tight text-white sm:text-5xl">
             Everything your school community needs, in one place.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/85">
-            Welcome to POMS, the PDFMNHS Online Management System. Access essential school services, stay updated with important information, and manage school-related activities through one convenient platform.
+            This is the <b>PDFMNHS Online Management System.</b> Access essential school services, stay updated with important information, and manage school-related activities through one convenient platform.
           </p>
         </section>
       </div>

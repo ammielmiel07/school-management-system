@@ -77,7 +77,7 @@ export default function PortalLayout({ children, roleId, title, groups }: {
       </aside>
       <div className="min-w-0 flex-1 flex flex-col overflow-hidden">
         <header className="bg-[#3e0f0f] text-white p-4 flex items-center justify-between md:hidden shrink-0">
-          <span className="font-bold uppercase">POMS {title}</span>
+          <Image src="/Prudencia-Logo.png" alt="Prudencia school logo" width={36} height={36} className="object-contain p-1" />
           <button ref={menuButton} type="button" aria-label="Open navigation" aria-expanded={open} aria-controls="portal-navigation" onClick={() => setOpen(true)} className="p-2">☰</button>
         </header>
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-auto">{children}</main>

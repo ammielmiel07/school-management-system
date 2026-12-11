@@ -418,7 +418,7 @@ export default function ManageCalendar() {
                 <p className="text-gray-500 text-sm mt-1">For S.Y. {daysForm.schoolYear}</p>
               </div>
               <div className="text-right">
-                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider">Total Year</span>
+                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider">Total Days</span>
                 <span className="text-2xl font-black text-[#5D1919]">{totalYearlyDays || "-"}</span>
               </div>
             </div>

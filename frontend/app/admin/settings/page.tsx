@@ -155,16 +155,16 @@ export default function SystemSettings() {
               {/* Active Trimester Dropdown */}
               <div>
                 <label className="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">
-                  Active Trisemester
+                  Active Term
                 </label>
                 <select 
                   value={trisemester}
                   onChange={(e) => setTrisemester(Number(e.target.value))}
                   className="w-full px-3 py-2.5 border border-gray-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-[#3e0f0f]/30 focus:border-[#3e0f0f]"
                 >
-                  <option value={1}>1st Trisemester</option>
-                  <option value={2}>2nd Trisemester</option>
-                  <option value={3}>3rd Trisemester</option>
+                  <option value={1}>1st Term</option>
+                  <option value={2}>2nd Term</option>
+                  <option value={3}>3rd Term</option>
                 </select>
                 <p className="text-xs text-gray-500 mt-2 italic">
                   Only the selected term will allow faculty member grade entry.

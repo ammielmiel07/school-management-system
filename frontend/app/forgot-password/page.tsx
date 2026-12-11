@@ -37,11 +37,14 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4" style={{ backgroundImage: "url('/school-bg.png')" }}>
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-2 text-gray-800">Reset Password</h2>
-        <p className="text-center text-sm text-gray-600 mb-6">
-          Enter your Username, LRN, or Employee Number. We will send a temporary password to your registered email address.
+    <main className="relative flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat px-4 py-8" style={{ backgroundImage: "url('/school-bg.png')" }}>
+      <div className="absolute inset-0 bg-[#180b0b]/65" aria-hidden="true" />
+      <section aria-labelledby="reset-title" className="relative z-10 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl shadow-black/20 sm:p-9">
+        <div className="mb-7 text-center">
+          <h1 id="reset-title" className="font-heading text-3xl font-bold text-[#292321]">Reset Your Password</h1>
+        </div>
+        <p className="mb-6 text-center text-sm text-gray-600">
+          Enter your username and we will send a temporary password to your registered email address.
         </p>
 
         {status === "success" ? (
@@ -52,7 +55,7 @@ export default function ForgotPasswordPage() {
             </div>
             <Link 
               href="/login" 
-              className="inline-block w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition duration-200"
+              className="inline-block w-full rounded bg-[#3e0f0f] px-4 py-2 text-center font-bold text-white transition duration-200 hover:bg-[#600000]"
             >
               Return to Login
             </Link>
@@ -60,18 +63,21 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {status === "error" && (
-              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm text-center">
+                <div role="alert" className="mb-4 rounded border border-red-400 bg-red-100 px-4 py-3 text-center text-sm text-red-700">
                 {message}
               </div>
             )}
 
             <div>
-              <label className="block text-gray-700 text-sm font-bold mb-2">Username / ID</label>
+              <label htmlFor="username" className="mb-2 block font-bold text-gray-700">Username / ID</label>
               <input 
                 type="text" 
+                id="username"
+                autoComplete="username"
+                maxLength={50}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                className="w-full rounded border border-gray-300 px-3 py-2 focus:border-[#800000] focus:outline-none"
                 placeholder="e.g. 109384729483 or P-109384729483"
                 required
                 disabled={status === "loading"}
@@ -81,20 +87,19 @@ export default function ForgotPasswordPage() {
             <button 
               type="submit" 
               disabled={status === "loading"}
-              className={`w-full font-bold py-2 px-4 rounded transition duration-200 text-white
-                ${status === "loading" ? "bg-blue-400 cursor-not-allowed" : "bg-[#3e0f0f] hover:bg-[#600000]"}`}
+              className="mt-2 w-full rounded bg-[#3e0f0f] px-4 py-2 font-bold text-white transition duration-200 hover:bg-[#600000] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "loading" ? "Processing..." : "Send Temporary Password"}
             </button>
 
             <div className="text-center mt-4">
-              <Link href="/login" className="text-sm text-gray-500 hover:text-gray-700 hover:underline">
+              <Link href="/login" className="text-sm text-[#800000] transition hover:text-[#600000] hover:underline">
                 Back to Login
               </Link>
             </div>
           </form>
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

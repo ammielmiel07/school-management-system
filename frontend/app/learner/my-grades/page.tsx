@@ -88,7 +88,7 @@ export default function MyGrades() {
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-800">My Grades</h1>
         <p className="text-gray-600 mt-1">
-          Active school year {data?.school_year || "-"}
+          Active School Year: <b>{data?.school_year || "-"}</b> 
         </p>
       </div>
 
@@ -104,7 +104,7 @@ export default function MyGrades() {
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            {tri === 1 ? "1st" : tri === 2 ? "2nd" : "3rd"} Trimester
+            {tri === 1 ? "1st" : tri === 2 ? "2nd" : "3rd"} Term
             {globalActiveTrimester === tri && (
               <span className={`text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded-full ${trimester === tri ? "bg-white text-[#5D1919]" : "bg-green-600 text-white"}`}>
                 Active
@@ -143,7 +143,7 @@ export default function MyGrades() {
                   <th className="p-4">Subject</th>
                   <th className="p-4">Teacher</th>
                   <th className="p-4 text-center">Initial Grade</th>
-                  <th className="p-4 text-center">Trimester Grade</th>
+                  <th className="p-4 text-center">Term Grade</th>
                 </tr>
               </thead>
               <tbody>
@@ -166,7 +166,7 @@ export default function MyGrades() {
                 ) : data.grades.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="p-4 sm:p-8 text-center text-gray-500 italic">
-                      No grades have been posted for this trisemester yet.
+                      No grades have been posted for this term yet.
                     </td>
                   </tr>
                 ) : (
